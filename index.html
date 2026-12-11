@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xElis-Joel1 | Analista de redes y ciberseguridad</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#090b0e',
+              card: '#0d1015',
+              cardHover: '#12161d',
+              border: '#1c2128',
+              neon: '#ff1744',
+              neonAlt: '#ff003c',
+              neonDim: 'rgba(255, 23, 68, 0.12)',
+              neonBorder: 'rgba(255, 23, 68, 0.35)',
+              text: '#f3f4f6',
+              muted: '#9ca3af',
+              amber: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base de terminal oscura y efectos rojo fosforescente */
+    body {
+      background-color: #090b0e;
+      color: #f3f4f6;
+      font-family: 'JetBrains Mono', monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1c2128;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff1744;
+    }
+
+    .neon-text-glow {
+      text-shadow: 0 0 12px rgba(255, 23, 68, 0.35);
+    }
+
+    .card-glow {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-glow:hover {
+      border-color: #ff1744;
+      box-shadow: 0 0 24px -6px rgba(255, 23, 68, 0.28);
+      transform: translateY(-1px);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { 
+        opacity: 1; 
+        transform: scale(1); 
+        box-shadow: 0 0 10px #ff1744, 0 0 18px rgba(255, 23, 68, 0.6); 
+      }
+      50% { 
+        opacity: 0.45; 
+        transform: scale(0.9); 
+        box-shadow: 0 0 3px #ff1744; 
+      }
+    }
+    .status-dot {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terminal-neon/25 selection:text-terminal-neon">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-30 bg-terminal-bg/90 backdrop-blur-md border-b border-terminal-border">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Izquierda: Handle -->
+      <button onclick="switchView('home')" class="text-terminal-neon neon-text-glow font-bold text-base sm:text-lg tracking-tight hover:opacity-85 transition-opacity focus:outline-none">
+        0xElis-Joel1
+      </button>
+
+      <!-- Derecha: Rutas estilo terminal -->
+      <nav class="flex items-center space-x-4 sm:space-x-7 text-xs sm:text-sm tracking-wider">
+        <button onclick="switchView('writeups')" id="nav-writeups" class="nav-link text-terminal-muted hover:text-terminal-neon transition-colors uppercase">
+          ./WRITEUPS
+        </button>
+        <button onclick="switchView('about')" id="nav-about" class="nav-link text-terminal-muted hover:text-terminal-neon transition-colors uppercase">
+          ./SOBRE-MI
+        </button>
+        <button onclick="switchView('contact')" id="nav-contact" class="nav-link text-terminal-muted hover:text-terminal-neon transition-colors uppercase">
+          ./CONTACTO
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-14">
+
+    <!-- ==================== VISTA 1: INICIO ==================== -->
+    <section id="view-home" class="space-y-12">
+      
+      <!-- Banner Superior de Estado -->
+      <div class="rounded-lg bg-terminal-card/80 border border-terminal-neonBorder px-4 py-3.5 flex items-start sm:items-center gap-3.5 shadow-[0_0_20px_-10px_rgba(255,23,68,0.3)]">
+        <span class="status-dot w-2.5 h-2.5 rounded-full bg-terminal-neon mt-1.5 sm:mt-0 shrink-0"></span>
+        <p class="text-xs sm:text-[13px] text-terminal-muted leading-relaxed">
+          Entrenando activamente y resolviendo laboratorios y desafíos en TryHackMe, CyberDefenders y HackTheBox para fortalecer mis habilidades en ciberseguridad.
+        </p>
+      </div>
+
+      <!-- Sección Hero -->
+      <div class="space-y-5">
+        <h1 class="text-3xl sm:text-5xl font-bold text-terminal-text tracking-tight">
+          Eliseo Joel
+        </h1>
+
+        <h2 class="text-lg sm:text-xl font-semibold text-terminal-neon neon-text-glow">
+          Analista de redes y ciberseguridad
+        </h2>
+
+        <p class="text-sm sm:text-[15px] text-terminal-text/90 leading-7 max-w-2xl pt-1">
+          Ingeniero de redes apasionado, comprometido con el aprendizaje continuo, la resolución de problemas y la entrega de resultados. Siempre enfocado en cumplir objetivos y superar expectativas, con sólidas habilidades de comunicación y un enfoque proactivo para enfrentar desafíos.
+        </p>
+
+        <!-- Enlaces de Acción Rápida -->
+        <div class="flex flex-wrap items-center gap-6 pt-2 text-sm">
+          <button onclick="switchView('writeups')" class="text-terminal-neon hover:underline underline-offset-4 flex items-center gap-1.5 font-medium">
+            <span>→</span> <span>Leer Writeups</span>
+          </button>
+          <button onclick="switchView('about')" class="text-terminal-neon hover:underline underline-offset-4 flex items-center gap-1.5 font-medium">
+            <span>→</span> <span>Sobre Mí</span>
+          </button>
+        </div>
+
+        <!-- Contador de Estadísticas -->
+        <div class="pt-4 flex items-baseline gap-2 text-sm">
+          <span id="writeups-count-home" class="text-terminal-text font-bold text-base">0</span>
+          <span class="text-terminal-muted">writeups</span>
+        </div>
+      </div>
+
+      <!-- Línea Divisoria Horizontal -->
+      <hr class="border-terminal-border" />
+
+      <!-- Vista Previa de Writeups Recientes -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-semibold tracking-widest text-terminal-muted uppercase">
+            // WRITEUPS RECIENTES
+          </h3>
+          <button onclick="switchView('writeups')" class="text-xs text-terminal-neon hover:underline">
+            ver todos →
+          </button>
+        </div>
+
+        <div id="recent-writeups-list" class="space-y-4">
+          <!-- Se renderiza dinámicamente (estado vacío por defecto) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: WRITEUPS ==================== -->
+    <section id="view-writeups" class="hidden space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs text-terminal-neon">~/0xElis-Joel1/writeups $ ls -la</div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-terminal-text">Writeups &amp; Laboratorios</h1>
+        <p class="text-xs sm:text-sm text-terminal-muted">
+          Documentación técnica de laboratorios resueltos, análisis de tráfico de red e investigaciones de seguridad.
+        </p>
+      </div>
+
+      <!-- Buscador y Filtros por Plataforma -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-between bg-terminal-card border border-terminal-border p-3.5 rounded-lg">
+        <div class="relative flex-grow">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-terminal-neon text-xs">$</span>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="filterWriteups()" 
+            placeholder="grep -i 'redes, siem, pcap, forense...'" 
+            class="w-full bg-terminal-bg border border-terminal-border rounded pl-7 pr-3 py-2 text-xs sm:text-sm text-terminal-text placeholder-terminal-muted/60 focus:outline-none focus:border-terminal-neon"
+          />
+        </div>
+        
+        <div class="flex flex-wrap gap-1.5 items-center">
+          <button onclick="setPlatformFilter('All')" data-filter="All" class="filter-btn active px-3 py-1.5 rounded text-xs font-medium bg-terminal-neonDim text-terminal-neon border border-terminal-neonBorder">
+            Todos
+          </button>
+          <button onclick="setPlatformFilter('TryHackMe')" data-filter="TryHackMe" class="filter-btn px-3 py-1.5 rounded text-xs font-medium bg-terminal-bg text-terminal-muted border border-terminal-border hover:text-terminal-text">
+            TryHackMe
+          </button>
+          <button onclick="setPlatformFilter('CyberDefenders')" data-filter="CyberDefenders" class="filter-btn px-3 py-1.5 rounded text-xs font-medium bg-terminal-bg text-terminal-muted border border-terminal-border hover:text-terminal-text">
+            CyberDefenders
+          </button>
+          <button onclick="setPlatformFilter('HackTheBox')" data-filter="HackTheBox" class="filter-btn px-3 py-1.5 rounded text-xs font-medium bg-terminal-bg text-terminal-muted border border-terminal-border hover:text-terminal-text">
+            HackTheBox
+          </button>
+        </div>
+      </div>
+
+      <!-- Contador de Resultados -->
+      <div class="text-xs text-terminal-muted">
+        Mostrando <span id="filtered-count" class="text-terminal-text font-semibold">0</span> writeups documentados
+      </div>
+
+      <!-- Listado Completo de Writeups -->
+      <div id="all-writeups-list" class="space-y-4">
+        <!-- Se renderiza dinámicamente (estado vacío por defecto) -->
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: SOBRE MÍ ==================== -->
+    <section id="view-about" class="hidden space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs text-terminal-neon">~/0xElis-Joel1/sobre-mi $ cat perfil.md</div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-terminal-text">Sobre Mí</h1>
+      </div>
+
+      <div class="bg-terminal-card border border-terminal-border rounded-lg p-6 space-y-6 text-sm leading-relaxed">
+        <!-- Perfil Profesional -->
+        <div class="space-y-3">
+          <h3 class="text-terminal-neon font-semibold text-base">// PERFIL PROFESIONAL</h3>
+          <p class="text-terminal-text/90">
+            Soy <span class="text-terminal-text font-semibold">Eliseo Joel</span>, Analista de redes y ciberseguridad. Ingeniero de redes apasionado, comprometido con el aprendizaje continuo, la resolución de problemas y la entrega de resultados. Siempre enfocado en cumplir objetivos y superar expectativas, con sólidas habilidades de comunicación y un enfoque proactivo para enfrentar desafíos.
+          </p>
+          <p class="text-terminal-muted">
+            Combino una base sólida en arquitectura, protocolos e infraestructura de redes con prácticas constantes de defensa cibernética, monitoreo de seguridad y análisis de incidentes en entornos controlados.
+          </p>
+        </div>
+
+        <hr class="border-terminal-border" />
+
+        <!-- Áreas de Enfoque -->
+        <div class="space-y-4">
+          <h3 class="text-terminal-neon font-semibold text-base">// ÁREAS DE ENFOQUE</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-glow bg-terminal-bg border border-terminal-border rounded-lg p-4 space-y-2">
+              <div class="text-xs text-terminal-neon uppercase tracking-wider font-semibold">01. Seguridad de Redes</div>
+              <p class="text-xs text-terminal-muted leading-6">
+                Arquitectura de red, segmentación, análisis de tráfico (PCAP), firewalls, VPNs y endurecimiento de infraestructura.
+              </p>
+            </div>
+            <div class="card-glow bg-terminal-bg border border-terminal-border rounded-lg p-4 space-y-2">
+              <div class="text-xs text-terminal-neon uppercase tracking-wider font-semibold">02. Blue Team &amp; Defensa</div>
+              <p class="text-xs text-terminal-muted leading-6">
+                Monitoreo de alertas, correlación de logs, detección de amenazas, triaje de incidentes y análisis forense inicial.
+              </p>
+            </div>
+            <div class="card-glow bg-terminal-bg border border-terminal-border rounded-lg p-4 space-y-2">
+              <div class="text-xs text-terminal-neon uppercase tracking-wider font-semibold">03. Resolución de Labs</div>
+              <p class="text-xs text-terminal-muted leading-6">
+                Entrenamiento práctico continuo mediante escenarios reales de intrusión, defensa y análisis de evidencia digital.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-terminal-border" />
+
+        <!-- Plataformas Activas -->
+        <div class="space-y-3">
+          <h3 class="text-terminal-neon font-semibold text-base">// PLATAFORMAS ACTIVAS</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <a href="https://tryhackme.com/p/elis.joel1" target="_blank" rel="noopener noreferrer" class="card-glow flex items-center justify-between bg-terminal-bg px-4 py-3 rounded-lg border border-terminal-border">
+              <span class="font-medium text-terminal-text">TryHackMe</span>
+              <span class="text-terminal-neon text-xs">[Activo ↗]</span>
+            </a>
+            <div class="card-glow flex items-center justify-between bg-terminal-bg px-4 py-3 rounded-lg border border-terminal-border">
+              <span class="font-medium text-terminal-text">CyberDefenders</span>
+              <span class="text-terminal-neon text-xs">[Blue Team]</span>
+            </div>
+            <div class="card-glow flex items-center justify-between bg-terminal-bg px-4 py-3 rounded-lg border border-terminal-border">
+              <span class="font-medium text-terminal-text">HackTheBox</span>
+              <span class="text-terminal-neon text-xs">[Labs]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: CONTACTO ==================== -->
+    <section id="view-contact" class="hidden space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs text-terminal-neon">~/0xElis-Joel1/contacto $ ./conectar.sh</div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-terminal-text">Contacto</h1>
+        <p class="text-xs sm:text-sm text-terminal-muted">
+          Disponible para oportunidades en redes, ciberseguridad defensiva y colaboración técnica.
+        </p>
+      </div>
+
+      <!-- Tarjetas de Contacto Interactivas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <!-- Email Card -->
+        <div class="card-glow bg-terminal-card border border-terminal-border rounded-lg p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-lg bg-terminal-neonDim border border-terminal-neonBorder text-terminal-neon">
+                <!-- Icono Email SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] text-terminal-muted uppercase tracking-wider block">Correo Electrónico</span>
+                <a href="mailto:contacto.eliseosalinas@gmail.com" id="contact-email" class="text-xs sm:text-sm text-terminal-text hover:text-terminal-neon transition-colors break-all font-medium">
+                  contacto.eliseosalinas@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="copyEmail()" id="copy-email-btn" class="flex-1 py-2 px-3 rounded bg-terminal-neonDim text-terminal-neon border border-terminal-neonBorder hover:bg-terminal-neon/25 text-xs font-medium transition-colors">
+              Copiar correo
+            </button>
+            <a href="mailto:contacto.eliseosalinas@gmail.com" class="py-2 px-3 rounded bg-terminal-bg border border-terminal-border text-terminal-muted hover:text-terminal-text text-xs transition-colors">
+              Enviar ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <a href="https://www.linkedin.com/in/elisjoel1/" target="_blank" rel="noopener noreferrer" class="card-glow bg-terminal-card border border-terminal-border rounded-lg p-5 flex flex-col justify-between gap-4 group">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-lg bg-terminal-neonDim border border-terminal-neonBorder text-terminal-neon">
+                <!-- Icono LinkedIn SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] text-terminal-muted uppercase tracking-wider block">LinkedIn</span>
+                <span class="text-xs sm:text-sm text-terminal-text group-hover:text-terminal-neon transition-colors font-medium">
+                  linkedin.com/in/elisjoel1
+                </span>
+              </div>
+            </div>
+            <span class="text-terminal-neon text-sm">↗</span>
+          </div>
+          <p class="text-xs text-terminal-muted">
+            Conecta conmigo para networking profesional, proyectos de redes y ciberseguridad.
+          </p>
+        </a>
+
+        <!-- GitHub Card -->
+        <a href="https://github.com/elisjoel1" target="_blank" rel="noopener noreferrer" class="card-glow bg-terminal-card border border-terminal-border rounded-lg p-5 flex flex-col justify-between gap-4 group">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-lg bg-terminal-neonDim border border-terminal-neonBorder text-terminal-neon">
+                <!-- Icono GitHub SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] text-terminal-muted uppercase tracking-wider block">GitHub</span>
+                <span class="text-xs sm:text-sm text-terminal-text group-hover:text-terminal-neon transition-colors font-medium">
+                  github.com/elisjoel1
+                </span>
+              </div>
+            </div>
+            <span class="text-terminal-neon text-sm">↗</span>
+          </div>
+          <p class="text-xs text-terminal-muted">
+            Repositorios de código, scripts de automatización y documentación técnica.
+          </p>
+        </a>
+
+        <!-- TryHackMe Card -->
+        <a href="https://tryhackme.com/p/elis.joel1" target="_blank" rel="noopener noreferrer" class="card-glow bg-terminal-card border border-terminal-border rounded-lg p-5 flex flex-col justify-between gap-4 group">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-lg bg-terminal-neonDim border border-terminal-neonBorder text-terminal-neon">
+                <!-- Icono Escudo/Terminal SVG para THM -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] text-terminal-muted uppercase tracking-wider block">TryHackMe (THM)</span>
+                <span class="text-xs sm:text-sm text-terminal-text group-hover:text-terminal-neon transition-colors font-medium">
+                  tryhackme.com/p/elis.joel1
+                </span>
+              </div>
+            </div>
+            <span class="text-terminal-neon text-sm">↗</span>
+          </div>
+          <p class="text-xs text-terminal-muted">
+            Perfil público con salas completadas, insignias y progreso continuo en ciberseguridad.
+          </p>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Minimalista -->
+  <footer class="border-t border-terminal-border mt-16">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-terminal-muted">
+      <div>
+        © 2026 <span class="text-terminal-neon font-semibold">0xElis-Joel1</span> · Analista de redes y ciberseguridad
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/elisjoel1/" target="_blank" rel="noopener noreferrer" class="hover:text-terminal-neon transition-colors">LinkedIn</a>
+        <span>·</span>
+        <a href="https://github.com/elisjoel1" target="_blank" rel="noopener noreferrer" class="hover:text-terminal-neon transition-colors">GitHub</a>
+        <span>·</span>
+        <a href="https://tryhackme.com/p/elis.joel1" target="_blank" rel="noopener noreferrer" class="hover:text-terminal-neon transition-colors">THM</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: LECTOR DE WRITEUP (Listo para futuros labs) ==================== -->
+  <div id="writeup-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-terminal-card border border-terminal-border rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-terminal-border flex items-center justify-between bg-terminal-bg rounded-t-lg">
+        <div class="flex items-center gap-2 text-xs text-terminal-neon">
+          <span>cat</span>
+          <span id="modal-filename" class="text-terminal-muted">reporte.md</span>
+        </div>
+        <button onclick="closeWriteupModal()" class="text-terminal-muted hover:text-terminal-text text-xs px-2.5 py-1 rounded border border-terminal-border hover:border-terminal-neon">
+          [ESC / Cerrar]
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm leading-relaxed">
+        <!-- Contenido dinámico del writeup -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-terminal-card border border-terminal-neon text-terminal-neon px-4 py-2.5 rounded-lg shadow-[0_0_20px_rgba(255,23,68,0.3)] text-xs font-medium">
+    ✓ ¡Copiado!
+  </div>
+
+  <script>
+    // ==================== ARREGLO DE WRITEUPS (VACÍO POR DEFECTO) ====================
+    // Para agregar un nuevo laboratorio en el futuro, copia la estructura del ejemplo comentado dentro de los corchetes:
+    const writeups = [];
+
+    /* 
+    // EJEMPLO PARA AGREGAR FUTUROS WRITEUPS:
+    const writeups = [
+      {
+        id: 'thm-primer-lab',
+        filename: 'thm_analisis_trafico.md',
+        title: 'TryHackMe: Análisis de Tráfico Sospechoso con Wireshark',
+        date: '15 Dic, 2026',
+        platform: 'TryHackMe', // Opciones: 'TryHackMe', 'CyberDefenders', 'HackTheBox'
+        difficulty: 'Fácil', // Opciones: 'Fácil', 'Medio', 'Difícil'
+        category: 'Seguridad de Redes / PCAP',
+        excerpt: 'Inspección de captura de paquetes para identificar escaneo de puertos y exfiltración de datos en texto plano.',
+        report: {
+          summary: 'Resumen ejecutivo de lo ocurrido en el laboratorio y los hallazgos principales.',
+          query: 'tcp.flags.syn == 1 and tcp.flags.ack == 0',
+          mitre: ['T1046 - Network Service Discovery'],
+          iocs: [
+            { type: 'IP Atacante', value: '10.10.14.22' },
+            { type: 'Puerto', value: '4444/TCP' }
+          ],
+          remediation: 'Bloquear IP origen en el firewall perimetral y cerrar puertos innecesarios.'
+        }
+      }
+    ];
+    */
+
+    let currentFilter = 'All';
+
+    // ==================== RENDERIZADO ====================
+    function getDifficultyColor(diff) {
+      if (diff === 'Fácil' || diff === 'Easy') return 'text-emerald-400';
+      if (diff === 'Medio' || diff === 'Medium') return 'text-terminal-amber';
+      return 'text-terminal-neon';
+    }
+
+    function createEmptyStateHTML() {
+      return `
+        <div class="rounded-lg bg-terminal-card/70 border border-terminal-border p-6 sm:p-8 text-xs sm:text-sm text-terminal-muted leading-relaxed">
+          <span class="text-terminal-neon font-semibold">[~]</span> Aún no hay writeups publicados. Próximamente documentando laboratorios de TryHackMe, CyberDefenders y HackTheBox.
+        </div>
+      `;
+    }
+
+    function createWriteupCardHTML(item) {
+      return `
+        <article onclick="openWriteupModal('${item.id}')" class="card-glow cursor-pointer rounded-lg bg-terminal-card border border-terminal-border p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-bold text-terminal-text leading-snug">
+              ${item.title}
+            </h4>
+            <span class="text-xs text-terminal-muted shrink-0 sm:text-right">
+              ${item.date}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-terminal-neonDim text-terminal-neon border border-terminal-neonBorder font-medium">
+              ${item.platform}
+            </span>
+            <span class="text-terminal-muted">·</span>
+            <span class="${getDifficultyColor(item.difficulty)} font-medium">
+              ${item.difficulty}
+            </span>
+            <span class="text-terminal-muted">·</span>
+            <span class="text-terminal-muted">
+              ${item.category}
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-[13px] text-terminal-muted leading-relaxed line-clamp-2">
+            ${item.excerpt}
+          </p>
+        </article>
+      `;
+    }
+
+    function renderWriteups() {
+      // Actualizar contador en Inicio
+      const homeCountEl = document.getElementById('writeups-count-home');
+      if (homeCountEl) homeCountEl.textContent = writeups.length;
+
+      // Renderizar sección Recientes en Inicio
+      const recentContainer = document.getElementById('recent-writeups-list');
+      if (writeups.length === 0) {
+        recentContainer.innerHTML = createEmptyStateHTML();
+      } else {
+        recentContainer.innerHTML = writeups.slice(0, 3).map(createWriteupCardHTML).join('');
+      }
+
+      // Renderizar vista completa de Writeups
+      filterWriteups();
+    }
+
+    function filterWriteups() {
+      const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const filtered = writeups.filter(item => {
+        const matchesPlatform = currentFilter === 'All' || item.platform === currentFilter;
+        const matchesSearch = 
+          item.title.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.excerpt.toLowerCase().includes(query);
+        return matchesPlatform && matchesSearch;
+      });
+
+      const listContainer = document.getElementById('all-writeups-list');
+      const countEl = document.getElementById('filtered-count');
+      
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (writeups.length === 0) {
+        listContainer.innerHTML = createEmptyStateHTML();
+      } else if (filtered.length === 0) {
+        listContainer.innerHTML = `
+          <div class="rounded-lg bg-terminal-card/70 border border-dashed border-terminal-border p-8 text-center text-xs sm:text-sm text-terminal-muted">
+            No se encontraron writeups con ese criterio de búsqueda.
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = filtered.map(createWriteupCardHTML).join('');
+      }
+    }
+
+    function setPlatformFilter(platform) {
+      currentFilter = platform;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === platform) {
+          btn.className = 'filter-btn active px-3 py-1.5 rounded text-xs font-medium bg-terminal-neonDim text-terminal-neon border border-terminal-neonBorder';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded text-xs font-medium bg-terminal-bg text-terminal-muted border border-terminal-border hover:text-terminal-text';
+        }
+      });
+      filterWriteups();
+    }
+
+    // ==================== NAVEGACIÓN ENTRE VISTAS ====================
+    function switchView(viewName) {
+      ['home', 'writeups', 'about', 'contact'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-terminal-neon', 'font-semibold');
+        link.classList.add('text-terminal-muted');
+      });
+
+      const activeNav = document.getElementById(`nav-${viewName}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-terminal-muted');
+        activeNav.classList.add('text-terminal-neon', 'font-semibold');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== MODAL LECTOR DE WRITEUP ====================
+    function openWriteupModal(id) {
+      const item = writeups.find(w => w.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-filename').textContent = item.filename;
+      
+      const iocsRows = (item.report.iocs || []).map(ioc => `
+        <tr class="border-t border-terminal-border">
+          <td class="py-2 pr-4 text-terminal-neon font-medium">${ioc.type}</td>
+          <td class="py-2 text-terminal-text break-all">${ioc.value}</td>
+        </tr>
+      `).join('');
+
+      const mitreBadges = (item.report.mitre || []).map(m => `
+        <span class="px-2 py-1 rounded bg-terminal-bg border border-terminal-border text-terminal-muted text-[11px]">${m}</span>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-terminal-neonDim text-terminal-neon border border-terminal-neonBorder">${item.platform}</span>
+            <span class="${getDifficultyColor(item.difficulty)} font-semibold">${item.difficulty}</span>
+            <span class="text-terminal-muted">· ${item.date}</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-terminal-text">${item.title}</h2>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-terminal-neon font-semibold uppercase tracking-wider text-xs">// 1. Resumen Ejecutivo</h4>
+          <p class="text-terminal-text/90">${item.report.summary}</p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-terminal-neon font-semibold uppercase tracking-wider text-xs">// 2. Consulta / Filtro de Análisis</h4>
+          <pre class="bg-terminal-bg border border-terminal-border rounded p-3 text-xs text-terminal-amber overflow-x-auto"><code>${item.report.query}</code></pre>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-terminal-neon font-semibold uppercase tracking-wider text-xs">// 3. Mapeo MITRE ATT&CK</h4>
+          <div class="flex flex-wrap gap-2">${mitreBadges}</div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-terminal-neon font-semibold uppercase tracking-wider text-xs">// 4. Indicadores de Compromiso (IOCs)</h4>
+          <div class="bg-terminal-bg border border-terminal-border rounded px-3 py-1 overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <tbody>${iocsRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-terminal-neon font-semibold uppercase tracking-wider text-xs">// 5. Mitigación y Recomendaciones</h4>
+          <p class="text-terminal-muted">${item.report.remediation}</p>
+        </div>
+      `;
+
+      document.getElementById('writeup-modal').classList.remove('hidden');
+    }
+
+    function closeWriteupModal() {
+      document.getElementById('writeup-modal').classList.add('hidden');
+    }
+
+    // ==================== COPIAR CORREO ====================
+    function copyEmail() {
+      const emailText = 'contacto.eliseosalinas@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copy-email-btn');
+      if (btn) {
+        const originalText = btn.textContent;
+        btn.textContent = '✓ ¡Copiado!';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2200);
+      }
+
+      const toast = document.getElementById('toast');
+      toast.textContent = '✓ ¡Copiado! contacto.eliseosalinas@gmail.com';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeWriteupModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWriteups();
+    });
+  </script>
+</body>
+</html>
